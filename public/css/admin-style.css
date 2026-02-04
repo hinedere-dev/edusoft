@@ -1,0 +1,183 @@
+/* public/css/admin-style.css */
+
+:root {
+    --royal-blue: #1e40af; 
+    --royal-blue-hover: #1d4ed8;
+    --bg-light: #f8fafc;
+    --text-main: #1e293b;
+    --sidebar-width: 260px;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+}
+
+/* --- نظام الحاوية (Layout) --- */
+.admin-wrapper {
+    display: flex;
+    flex-direction: column; /* الوضع الافتراضي للجوال: عمودي */
+}
+
+@media (min-width: 768px) {
+    .admin-wrapper {
+        flex-direction: row; /* الوضع للشاشات الكبيرة: أفقي */
+    }
+}
+
+/* --- تصميم القائمة الجانبية (Sidebar) --- */
+#sidebar {
+    background: white;
+    width: 100%;
+    z-index: 40;
+}
+
+/* --- الجداول والبطاقات --- */
+.admin-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    overflow-x: auto; /* ضروري للجوال لمنع تمدد الصفحة أفقياً */
+    margin-bottom: 1.5rem;
+    border: 1px solid #f1f5f9;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px; /* يضمن بقاء الجدول مقروءاً مع شريط تمرير في الجوال */
+}
+
+th {
+    background-color: #f8fafc;
+    text-align: left;
+    padding: 12px;
+    font-size: 0.875rem;
+    color: #64748b;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+td {
+    padding: 12px;
+    border-top: 1px solid #f1f5f9;
+    font-size: 0.9rem;
+}
+
+/* --- الأزرار --- */
+.btn-primary-blue {
+    background-color: var(--royal-blue);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    border: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+}
+
+.btn-primary-blue:hover {
+    background-color: var(--royal-blue-hover);
+    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.2);
+}
+
+/* القائمة النشطة */
+.sidebar-link-active {
+    background-color: #f0f7ff;
+    color: var(--royal-blue);
+    border-left: 4px solid var(--royal-blue);
+    font-weight: 700;
+}
+/* Styling for Inputs & Textareas */
+input[type="text"], 
+input[type="email"], 
+input[type="password"], 
+textarea, 
+select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: #ffffff;
+    border: 1.5px solid #e2e8f0; /* Soft gray border */
+    border-radius: 0.75rem; /* Large rounded corners */
+    font-size: 0.95rem;
+    color: #1e293b;
+    transition: all 0.2s ease;
+    outline: none;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* Very subtle shadow */
+}
+
+/* Hover State */
+input:hover, textarea:hover {
+    border-color: #cbd5e1;
+}
+
+/* Focus State: When user clicks the field */
+input:focus, textarea:focus {
+    background-color: #ffffff;
+    border-color: #3b82f6; /* Elegant blue border */
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); /* Blue outer glow */
+    ring: 0;
+}
+
+/* Label Styling */
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Card Styling for Forms */
+.admin-card {
+    background: white;
+    border-radius: 1.5rem;
+    border: 1px solid #f1f5f9;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Desktop Mode (Min-width 768px) --- */
+@media (min-width: 768px) {
+    .admin-wrapper {
+        display: flex !important; /* This aligns sidebar and content side by side */
+        flex-direction: row !important;
+        align-items: flex-start;
+    }
+
+    #sidebar {
+        display: block !important;
+        width: 260px !important; /* Fixed width for sidebar */
+        min-height: 100vh;
+        border-right: 1px solid #f1f5f9;
+        position: sticky;
+        top: 0;
+    }
+
+    .main-content {
+        flex: 1 !important; /* Takes up the remaining space */
+        min-width: 0;
+    }
+}
+
+/* --- Mobile Mode (Max-width 767px) --- */
+@media (max-width: 767px) {
+    .admin-wrapper {
+        display: block !important; /* Stack elements vertically */
+    }
+
+    #sidebar {
+        display: none; /* Controlled by JS toggle */
+        width: 100%;
+        background: white;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    #sidebar.active {
+        display: block !important;
+    }
+}
