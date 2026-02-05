@@ -61,16 +61,15 @@ class LicenseApiController extends Controller
     {
         $request->validate([
             'school_name' => 'required|string|max:255',
+            'school_address' => 'nullable|string|max:1000',
             'phone' => 'nullable|string|max:255',
         ]);
 
         $user = $request->user();
 
-        // Business logic: Only allow request if in trial and within last 5 days (optional strict check)
-        // For now, we'll be flexible and allow any trial user to submit.
-        
         $user->update([
             'school_name' => $request->school_name,
+            'school_address' => $request->school_address,
             'phone' => $request->phone,
             'license_status' => 'pending_extension',
         ]);
@@ -100,6 +99,7 @@ class LicenseApiController extends Controller
             'name' => $user->name,
             'email' => $user->email,
             'school_name' => $user->school_name,
+            'school_address' => $user->school_address,
             'phone' => $user->phone,
             'license_status' => $user->license_status,
             'effective_status' => $user->effective_license_status,

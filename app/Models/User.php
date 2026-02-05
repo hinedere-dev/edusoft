@@ -41,6 +41,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'role',
         'is_active',
         'school_name',
+        'school_address',
         'phone',
         'license_expires_at',
         'license_activated_at',

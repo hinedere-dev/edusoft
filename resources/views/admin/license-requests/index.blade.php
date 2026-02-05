@@ -43,6 +43,11 @@
                                         <span class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-full w-fit">
                                             {{ $user->school_name ?? 'N/A' }}
                                         </span>
+                                        @if($user->school_address)
+                                            <div class="text-[10px] text-slate-400 mt-1 max-w-[200px] truncate" title="{{ $user->school_address }}">
+                                                <i class="fas fa-map-marker-alt mr-1"></i> {{ $user->school_address }}
+                                            </div>
+                                        @endif
                                         @if($user->phone)
                                             <div class="text-xs text-slate-500 flex items-center gap-1 mt-1">
                                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
