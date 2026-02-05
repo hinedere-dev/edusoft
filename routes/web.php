@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin\DownloadFileController;
+use App\Http\Controllers\Admin\LicenseController;
 use Illuminate\Support\Facades\Route;
 
 // 1. Landing Page (Public)
@@ -35,6 +36,11 @@ Route::middleware(['auth', 'admin' , 'verified'])->prefix('admin')->group(functi
     Route::get('/download-files/{id}/edit', [DownloadFileController::class, 'edit'])->name('admin.download-files.edit');
     Route::put('/download-files/{id}', [DownloadFileController::class, 'update'])->name('admin.download-files.update');
     Route::delete('/download-files/{id}', [DownloadFileController::class, 'destroy'])->name('admin.download-files.destroy');
+
+    // License Management
+    Route::get('/licenses', [LicenseController::class, 'index'])->name('admin.licenses.index');
+    Route::post('/licenses/{user}/extend', [LicenseController::class, 'extend'])->name('admin.licenses.extend');
+    Route::post('/licenses/{user}/reject', [LicenseController::class, 'reject'])->name('admin.licenses.reject');
 
     // Secure Download Function
     // Route::get('/download-files/download/{id}', [DownloadFileController::class, 'download'])

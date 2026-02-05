@@ -7,11 +7,27 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, HasApiTokens;
+
+    /**
+     * The "booted" method of the model.
+     */
+    protected static function booted(): void
+    {
+        static::creating(function (User $user) {
+            if (!$user->license_expires_at) {
+                $user->license_expires_at = now()->addDays(30);
+            }
+            if (!$user->license_status) {
+                $user->license_status = 'trial';
+            }
+        });
+    }
 
     /**
      * The attributes that are mass assignable.
@@ -22,8 +38,11 @@ class User extends Authenticatable implements MustVerifyEmail
         'name',
         'email',
         'password',
-        'role',       // Add this
+        'role',
         'is_active',
+        'school_name',
+        'license_expires_at',
+        'license_status',
     ];
 
     /**
@@ -46,6 +65,43 @@ class User extends Authenticatable implements MustVerifyEmail
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'license_expires_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Check if the user's license is currently active.
+     */
+    public function isLicenseActive(): bool
+    {
+        if (!$this->license_expires_at) {
+            return false;
+        }
+
+        return $this->license_expires_at->isFuture();
+    }
+
+    /**
+     * Get the effective license status (derived).
+     */
+    public function getEffectiveLicenseStatusAttribute(): string
+    {
+        if (!$this->license_expires_at || $this->license_expires_at->isPast()) {
+            return 'expired';
+        }
+
+        return $this->license_status;
+    }
+
+    /**
+     * Get remaining days until license expiry.
+     */
+    public function getRemainingDaysAttribute(): int
+    {
+        if (!$this->license_expires_at) {
+            return 0;
+        }
+
+        return (int) now()->diffInDays($this->license_expires_at, false);
     }
 }
