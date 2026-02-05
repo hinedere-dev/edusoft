@@ -13,8 +13,19 @@
                         <x-input-error :messages="$errors->get('name')" class="mt-2" />
                     </div>
 
+        <!-- School Name -->
+        <div class="mt-4">
+                        <x-input-label for="school_name" :value="__('School Name')"
+                            class="text-[11px] font-extrabold text-slate-500 mb-2 ml-1 uppercase tracking-wider" />
+                        <x-text-input id="school_name"
+                            class="block w-full px-4 py-3 bg-slate-50 border border-slate-200/25 rounded-xl text-slate-800 placeholder:text-slate-400
+                                   focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all outline-none"
+                            type="text" name="school_name" :value="old('school_name')" required placeholder="Enter your school name" />
+                        <x-input-error :messages="$errors->get('school_name')" class="mt-2" />
+                    </div>
+
         <!-- Email Address -->
-        <div>
+        <div class="mt-4">
                         <x-input-label for="email" :value="__('Email Address')"
                             class="text-[11px] font-extrabold text-slate-500 mb-2 ml-1 uppercase tracking-wider" />
                         <x-text-input id="email"

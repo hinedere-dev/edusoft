@@ -25,46 +25,68 @@
                     <thead>
                         <tr class="bg-slate-50 border-b border-slate-100">
                             <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">User</th>
-                            <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">School Name</th>
-                            <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Trial Expiry</th>
-                            <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Requested At</th>
+                            <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">School Info</th>
+                            <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">License Status</th>
+                            <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500">Expiry</th>
                             <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-slate-500 text-center">Actions</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-50">
-                        @forelse($pendingRequests as $user)
+                        @forelse($users as $user)
                             <tr class="hover:bg-slate-50/50 transition-colors">
                                 <td class="px-6 py-4">
                                     <div class="font-bold text-slate-700">{{ $user->name }}</div>
                                     <div class="text-xs text-slate-400">{{ $user->email }}</div>
                                 </td>
                                 <td class="px-6 py-4">
-                                    <span class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-full">
-                                        {{ $user->school_name }}
-                                    </span>
+                                    <div class="flex flex-col gap-1">
+                                        <span class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-full w-fit">
+                                            {{ $user->school_name ?? 'N/A' }}
+                                        </span>
+                                        @if($user->phone)
+                                            <div class="text-xs text-slate-500 flex items-center gap-1 mt-1">
+                                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                                </svg>
+                                                {{ $user->phone }}
+                                            </div>
+                                        @endif
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-col gap-1">
+                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase w-fit {{ 
+                                            $user->license_status == 'pending_extension' ? 'bg-orange-100 text-orange-700' : (
+                                            $user->license_status == 'active' ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-700')
+                                        }}">
+                                            {{ str_replace('_', ' ', $user->license_status) }}
+                                        </span>
+                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase w-fit {{ $user->is_active ? 'bg-blue-100 text-blue-700' : 'bg-red-100 text-red-700' }}">
+                                            {{ $user->is_active ? 'Active' : 'Suspended' }}
+                                        </span>
+                                    </div>
                                 </td>
                                 <td class="px-6 py-4 text-sm text-slate-600">
-                                    {{ $user->license_expires_at->format('Y-m-d') }}
-                                    <span class="block text-xs text-orange-500 font-medium">
+                                    {{ $user->license_expires_at ? $user->license_expires_at->format('Y-m-d') : 'No Expiry' }}
+                                    <span class="block text-xs {{ $user->remaining_days > 5 ? 'text-slate-400' : 'text-orange-500' }} font-medium">
                                         ({{ $user->remaining_days }} days left)
                                     </span>
                                 </td>
-                                <td class="px-6 py-4 text-sm text-slate-400">
-                                    {{ $user->updated_at->diffForHumans() }}
-                                </td>
-                                <td class="px-6 py-4">
-                                    <div class="flex justify-center gap-2">
-                                        <form action="{{ route('admin.licenses.extend', $user->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to extend this license for 1 year?')">
-                                            @csrf
-                                            <button type="submit" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-lg transition transform active:scale-95 shadow-sm">
-                                                Extend 1 Year
-                                            </button>
-                                        </form>
+                                <td class="px-6 py-4 text-xs">
+                                    <div class="flex flex-wrap justify-center gap-2">
+                                        @if($user->license_status == 'pending_extension')
+                                            <form action="{{ route('admin.licenses.extend', $user->id) }}" method="POST">
+                                                @csrf
+                                                <button type="submit" class="px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white font-bold rounded shadow-sm">
+                                                    Extend for 1 year
+                                                </button>
+                                            </form>
+                                        @endif
 
-                                        <form action="{{ route('admin.licenses.reject', $user->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to reject this request?')">
+                                        <form action="{{ route('admin.licenses.toggle', $user->id) }}" method="POST">
                                             @csrf
-                                            <button type="submit" class="px-4 py-2 bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-bold rounded-lg transition">
-                                                Reject
+                                            <button type="submit" class="px-3 py-1.5 border {{ $user->is_active ? 'border-red-200 text-red-600 hover:bg-red-50' : 'border-blue-200 text-blue-600 hover:bg-blue-50' }} font-bold rounded">
+                                                {{ $user->is_active ? 'Suspend' : 'Activate' }}
                                             </button>
                                         </form>
                                     </div>

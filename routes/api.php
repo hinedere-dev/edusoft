@@ -9,4 +9,5 @@ Route::post('/login', [LicenseApiController::class, 'login']);
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', [LicenseApiController::class, 'user']);
     Route::post('/license/request-extension', [LicenseApiController::class, 'requestExtension']);
+    Route::post('/license/mark-notified', [LicenseApiController::class, 'markNotified']);
 });

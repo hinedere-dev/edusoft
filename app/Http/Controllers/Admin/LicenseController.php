@@ -13,11 +13,12 @@ class LicenseController extends Controller
      */
     public function index()
     {
-        $pendingRequests = User::where('license_status', 'pending_extension')
+        $users = User::where('role', '!=', 1) // Assuming role 1 is admin
+            ->orderBy('license_status', 'asc') // Group pending at top
             ->orderBy('updated_at', 'desc')
             ->get();
 
-        return view('admin.license-requests.index', compact('pendingRequests'));
+        return view('admin.license-requests.index', compact('users'));
     }
 
     /**
@@ -28,6 +29,8 @@ class LicenseController extends Controller
         $user->update([
             'license_status' => 'active',
             'license_expires_at' => now()->addYear(),
+            'license_activated_at' => now(),
+            'license_notified' => false,
         ]);
 
         return redirect()->route('admin.licenses.index')
@@ -47,5 +50,16 @@ class LicenseController extends Controller
 
         return redirect()->route('admin.licenses.index')
             ->with('info', "Extension request for {$user->name} was rejected.");
+    }
+
+    /**
+     * Toggle user active/suspended status.
+     */
+    public function toggleStatus(User $user)
+    {
+        $user->update(['is_active' => !$user->is_active]);
+        $status = $user->is_active ? 'Activated' : 'Suspended';
+        
+        return redirect()->back()->with('success', "User account has been {$status}.");
     }
 }

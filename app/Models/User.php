@@ -41,7 +41,10 @@ class User extends Authenticatable implements MustVerifyEmail
         'role',
         'is_active',
         'school_name',
+        'phone',
         'license_expires_at',
+        'license_activated_at',
+        'license_notified',
         'license_status',
     ];
 
@@ -66,14 +69,20 @@ class User extends Authenticatable implements MustVerifyEmail
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'license_expires_at' => 'datetime',
+            'license_activated_at' => 'datetime',
+            'license_notified' => 'boolean',
         ];
     }
 
     /**
-     * Check if the user's license is currently active.
+     * Check if the user's license is currently active and account is not suspended.
      */
     public function isLicenseActive(): bool
     {
+        if (!$this->is_active) {
+            return false;
+        }
+
         if (!$this->license_expires_at) {
             return false;
         }

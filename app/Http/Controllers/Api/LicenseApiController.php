@@ -30,6 +30,12 @@ class LicenseApiController extends Controller
             ]);
         }
 
+        if (! $user->is_active) {
+            throw ValidationException::withMessages([
+                'email' => ['Your account has been suspended. Please contact support.'],
+            ]);
+        }
+
         $deviceName = $request->device_name ?? 'desktop-app';
         $token = $user->createToken($deviceName)->plainTextToken;
 
@@ -55,7 +61,7 @@ class LicenseApiController extends Controller
     {
         $request->validate([
             'school_name' => 'required|string|max:255',
-            // Add other fields if needed
+            'phone' => 'nullable|string|max:255',
         ]);
 
         $user = $request->user();
@@ -65,6 +71,7 @@ class LicenseApiController extends Controller
         
         $user->update([
             'school_name' => $request->school_name,
+            'phone' => $request->phone,
             'license_status' => 'pending_extension',
         ]);
 
@@ -72,6 +79,15 @@ class LicenseApiController extends Controller
             'message' => 'Extension request submitted successfully.',
             'user' => $this->getUserData($user),
         ]);
+    }
+
+    /**
+     * Mark the license activation notification as shown.
+     */
+    public function markNotified(Request $request)
+    {
+        $request->user()->update(['license_notified' => true]);
+        return response()->json(['success' => true]);
     }
 
     /**
@@ -84,9 +100,11 @@ class LicenseApiController extends Controller
             'name' => $user->name,
             'email' => $user->email,
             'school_name' => $user->school_name,
+            'phone' => $user->phone,
             'license_status' => $user->license_status,
             'effective_status' => $user->effective_license_status,
             'license_expires_at' => $user->license_expires_at ? $user->license_expires_at->toDateTimeString() : null,
+            'license_notified' => $user->license_notified,
             'remaining_days' => $user->remaining_days,
             'is_active' => $user->isLicenseActive(),
         ];
