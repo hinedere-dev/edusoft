@@ -62,4 +62,16 @@ class LicenseController extends Controller
         
         return redirect()->back()->with('success', "User account has been {$status}.");
     }
+
+    /**
+     * Permanent delete a user account.
+     */
+    public function destroy(User $user)
+    {
+        $userName = $user->name;
+        $user->delete();
+
+        return redirect()->route('admin.licenses.index')
+            ->with('success', "User account for {$userName} has been permanently deleted.");
+    }
 }

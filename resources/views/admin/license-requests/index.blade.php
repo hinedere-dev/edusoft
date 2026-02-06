@@ -97,6 +97,14 @@
                                                 {{ $user->is_active ? 'Suspend' : 'Activate' }}
                                             </button>
                                         </form>
+
+                                        <form action="{{ route('admin.licenses.destroy', $user->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to permanently delete this user? This action cannot be undone.');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="px-3 py-1.5 bg-red-50 text-red-600 border border-red-100 hover:bg-red-100 font-bold rounded">
+                                                Delete
+                                            </button>
+                                        </form>
                                     </div>
                                 </td>
                             </tr>

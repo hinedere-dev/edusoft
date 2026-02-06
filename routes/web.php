@@ -42,6 +42,7 @@ Route::middleware(['auth', 'admin' , 'verified'])->prefix('admin')->group(functi
     Route::post('/licenses/{user}/extend', [LicenseController::class, 'extend'])->name('admin.licenses.extend');
     Route::post('/licenses/{user}/reject', [LicenseController::class, 'reject'])->name('admin.licenses.reject');
     Route::post('/licenses/{user}/toggle', [LicenseController::class, 'toggleStatus'])->name('admin.licenses.toggle');
+    Route::delete('/licenses/{user}', [LicenseController::class, 'destroy'])->name('admin.licenses.destroy');
 
     // Secure Download Function
     // Route::get('/download-files/download/{id}', [DownloadFileController::class, 'download'])
