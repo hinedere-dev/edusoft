@@ -12,6 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Handle proxies for SSL/HTTPS detection on Hostinger
+        $middleware->trustProxies(at: '*');
+
         // Redirect guests to the login page if they try to access admin routes
        $middleware->redirectGuestsTo('/login');
     })

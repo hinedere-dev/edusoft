@@ -23,3 +23,8 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+# ClickOnce MIME Types
+AddType application/x-ms-application .application
+AddType application/x-ms-manifest .manifest
+AddType application/octet-stream .deploy

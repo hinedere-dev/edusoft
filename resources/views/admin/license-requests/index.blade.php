@@ -66,9 +66,12 @@
                                         }}">
                                             {{ str_replace('_', ' ', $user->license_status) }}
                                         </span>
-                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase w-fit {{ $user->is_active ? 'bg-blue-100 text-blue-700' : 'bg-red-100 text-red-700' }}">
-                                            {{ $user->is_active ? 'Active' : 'Suspended' }}
-                                        </span>
+                                        
+                                        @if(!$user->is_active)
+                                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase w-fit bg-red-100 text-red-700">
+                                                Suspended
+                                            </span>
+                                        @endif
                                     </div>
                                 </td>
                                 <td class="px-6 py-4 text-sm text-slate-600">

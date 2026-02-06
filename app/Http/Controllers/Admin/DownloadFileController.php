@@ -32,12 +32,16 @@ class DownloadFileController extends Controller
      */
    public function store(Request $request)
 {
+    // Allow long execution time for large files
+    @set_time_limit(0);
+    @ini_set('max_input_time', '0');
+
     // 1. Validation: We only check if it's a file and the size
     // We removed 'mimes' from here to handle it manually like your successful example
     $request->validate([
         'title'         => 'required|string|max:255',
         'file_category' => 'required|string',
-        'file_upload'   => 'required|file|max:51200', // Max 50MB
+        'file_upload'   => 'required|file|max:512000', // Max 500MB
     ]);
 
     try {

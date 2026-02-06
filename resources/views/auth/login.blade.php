@@ -107,7 +107,7 @@
     </form>
 
     {{-- Script for reCAPTCHA and Password Toggle --}}
-    <script src="https://www.google.com/recaptcha/api.js?render={{ env('RECAPTCHA_SITE_KEY') }}"></script>
+    <script src="https://www.google.com/recaptcha/api.js?render={{ config('services.recaptcha.site_key') }}"></script>
     <script>
         const togglePassword = document.querySelector('#togglePassword');
         const password = document.querySelector('#password');
@@ -131,7 +131,7 @@
         document.getElementById('login-form').addEventListener('submit', function(e) {
             e.preventDefault();
             grecaptcha.ready(function() {
-                grecaptcha.execute("{{ env('RECAPTCHA_SITE_KEY') }}", {action: 'login'}).then(function(token) {
+                grecaptcha.execute("{{ config('services.recaptcha.site_key') }}", {action: 'login'}).then(function(token) {
                     document.getElementById('g_recaptcha_response').value = token;
                     document.getElementById('login-form').submit();
                 });

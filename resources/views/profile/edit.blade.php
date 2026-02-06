@@ -69,13 +69,13 @@
                 © {{ date('Y') }} EduOkul System
             </div>
         </div>
-        <script src="https://www.google.com/recaptcha/api.js?render={{ env('RECAPTCHA_SITE_KEY') }}"></script>
+        <script src="https://www.google.com/recaptcha/api.js?render={{ config('services.recaptcha.site_key') }}"></script>
     <script>
     document.getElementById('profile-form').addEventListener('submit', function(e) {
         e.preventDefault();
 
         grecaptcha.ready(function() {
-            grecaptcha.execute("{{ env('RECAPTCHA_SITE_KEY') }}", {action: 'register'}).then(function(token) {
+            grecaptcha.execute("{{ config('services.recaptcha.site_key') }}", {action: 'register'}).then(function(token) {
                 document.getElementById('g_recaptcha_response').value = token;
                 document.getElementById('register-form').submit();
             });
