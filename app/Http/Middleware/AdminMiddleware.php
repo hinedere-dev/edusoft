@@ -27,8 +27,7 @@ class AdminMiddleware
         return $next($request);
     }
 
-    // 4. If they are logged in but role is 0, redirect to landing page
-    return redirect('/')->with('error', 'You do not have admin privileges. Your current role is: ' . $userRole);
-    
+    // 4. If they are logged in but role is not 1, abort with 403
+    abort(403, 'You do not have administrative privileges to access this area. If you believe this is an error, please contact the site administrator.');
     }
 }

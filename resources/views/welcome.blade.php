@@ -24,8 +24,8 @@
                 </svg>
             </div>
             <div>
-                <h4 class="font-bold text-slate-800 italic">Welcome, {{ Auth::user()->name }}!</h4>
-                <p class="text-sm text-slate-600">Your account is verified successfully.</p>
+                <h4 class="font-bold text-slate-800 italic">Verification successful.</h4>
+                <p class="text-sm text-slate-600">Click <a href="{{ url('/') }}" class="underline font-bold hover:text-blue-700">here</a> for the main page.</p>
             </div>
         </div>
     </div>
