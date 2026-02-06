@@ -14,23 +14,6 @@
     
 </head>
 <body class="bg-slate-50 text-slate-900">
-@auth
-    @if(session('verified') || request()->has('verified'))
-    <div id="welcome-toast" class="fixed top-24 right-5 z-[9999]">
-        <div class="bg-white border-l-4 border-blue-600 shadow-2xl rounded-xl p-5 flex items-center space-x-4 max-w-sm border border-slate-100 animate-pulse">
-            <div class="bg-blue-600 p-2 rounded-full text-white">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                </svg>
-            </div>
-            <div>
-                <h4 class="font-bold text-slate-800 italic">Verification successful.</h4>
-                <p class="text-sm text-slate-600">Click <a href="{{ url('/') }}" class="underline font-bold hover:text-blue-700">here</a> for the main page.</p>
-            </div>
-        </div>
-    </div>
-    @endif
-@endauth
     <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
         <!--<div class="container mx-auto px-6 py-4 flex justify-between items-center">-->
         <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
@@ -412,17 +395,9 @@
         }
 
         /**
-         * 2. Notifications Logic (Toast & Welcome)
+         * 2. Notifications Logic (Toast)
          */
-        const urlParams = new URLSearchParams(window.location.search);
-        const welcomeToast = document.getElementById('welcome-toast');
         const generalToast = document.getElementById('toast-notification');
-
-        // Show welcome message only if URL contains 'verified'
-        if (welcomeToast && urlParams.has('verified')) {
-            welcomeToast.style.display = 'block';
-            autoHideNotification(welcomeToast);
-        }
 
         // Handle general toast notifications if they exist
         if (generalToast) {
