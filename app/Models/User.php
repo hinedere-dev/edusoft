@@ -21,7 +21,7 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         static::creating(function (User $user) {
             if (!$user->license_expires_at) {
-                $user->license_expires_at = now()->addDays(30);
+                $user->license_expires_at = now()->addMonths(5);
             }
             if (!$user->license_status) {
                 $user->license_status = 'trial';
