@@ -340,7 +340,12 @@
             </div>
             <div class="pt-8 border-t border-slate-800 text-slate-500 text-sm">
                 &copy; 2026 {{ $settings['site_name'] ?? 'EduOkul' }}. Leading Educational Consultancy.
-            </div>
+<div style="margin-top: 10px; color: #94a3b8;">
+    <a href="/about-us.html" style="color: inherit; text-decoration: none; margin-right: 10px;">About Us</a> | 
+    <a href="/privacy-policy.html" style="color: inherit; text-decoration: none; margin: 0 10px;">Privacy Policy</a> | 
+    <a href="/terms-of-service.html" style="color: inherit; text-decoration: none; margin: 0 10px;">Terms of Service</a> | 
+    <a href="/cookie-policy.html" style="color: inherit; text-decoration: none; margin-left: 10px;">Cookie Policy</a>
+</div>
         </div>
     </footer>
 @if(session('success') || session('status') || $errors->any())

@@ -7,10 +7,47 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 
 class LicenseApiController extends Controller
 {
+    /**
+     * Register a new user from the desktop application (first launch).
+     */
+    public function register(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'name'        => 'required|string|max:255',
+            'school_name' => 'required|string|max:255',
+            'email'       => 'required|email|unique:users,email',
+            'password'    => 'required|string|min:8|confirmed',
+            'device_name' => 'nullable|string',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()], 422);
+        }
+
+        $user = User::create([
+            'name'               => $request->name,
+            'school_name'        => $request->school_name,
+            'email'              => $request->email,
+            'password'           => $request->password,
+            'email_verified_at'  => now(),
+            'license_notified'   => true,
+            'is_active'          => true,
+        ]);
+
+        $token = $user->createToken($request->device_name ?? 'desktop-app')->plainTextToken;
+
+        return response()->json([
+            'access_token' => $token,
+            'token_type'   => 'Bearer',
+            'user'         => $this->getUserData($user),
+        ], 201);
+    }
+
     /**
      * Authenticate user and return a Sanctum token.
      */

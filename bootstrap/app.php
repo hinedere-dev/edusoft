@@ -17,7 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Redirect guests to the login page if they try to access admin routes
        $middleware->redirectGuestsTo('/login');
-    })
+   $middleware->append(\App\Http\Middleware\SecurityHeaders::class); })
     ->withMiddleware(function (Middleware $middleware) {
         // Registering the alias for our Admin Middleware
         $middleware->alias([

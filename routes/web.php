@@ -14,10 +14,10 @@ use Illuminate\Support\Facades\Route;
 // 1. Dashboard (Main Entry)
 Route::get('/dashboard', function () {
     return view('admin.dashboard');
-})->middleware(['auth', 'verified', 'admin'])->name('dashboard'); // Added 'admin' here
+})->middleware(['auth', 'admin'])->name('dashboard'); // Added 'admin' here
 
 // 2. Admin Group (Protected by Auth & Admin Role)
-Route::middleware(['auth', 'admin' , 'verified'])->prefix('admin')->group(function () {
+Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
 
     // Manage Sections
     Route::get('/content', [ContentController::class, 'index'])->name('admin.contents.index');
@@ -51,7 +51,7 @@ Route::middleware(['auth', 'admin' , 'verified'])->prefix('admin')->group(functi
 
     
     // --- Public Routes for all Logged-in Users (Admin & Regular Users) ---
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth'])->group(function () {
     Route::get('/download/verify/{id}', [DownloadFileController::class, 'showVerification'])->name('download.verify');
     
     Route::post('/download/process-verify/{id}', [DownloadFileController::class, 'processVerification'])->name('download.process');
